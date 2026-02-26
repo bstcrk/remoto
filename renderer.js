@@ -21,7 +21,7 @@ myPeerIdDisplay.textContent = myPeerId;
 
 // 1. Conexión al servidor de señalización (ajustarla aquí tras desplegar en Render)
 // Ejemplo: 'https://tu-app-en-render.onrender.com'
-const SIGNALING_SERVER_URL = 'https://remoto-signaling.onrender.com'; // <-- REEMPLAZAR ESTO LUEGO
+const SIGNALING_SERVER_URL = 'https://remoto-e2xx.onrender.com'; // <-- URL PUBLICA EN RENDER
 const socket = io(SIGNALING_SERVER_URL);
 
 // WebRTC State
