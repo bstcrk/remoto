@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Remoto - Acceso Fácil</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Vista inicial de conexión -->
+    <div id="home-view" class="view active">
+        <header>
+            <h1>Remoto</h1>
+            <p>Acceso y soporte rápido</p>
+        </header>
+
+        <div class="cards-container">
+            <!-- Bloque propio -->
+            <div class="card">
+                <h2>Este equipo</h2>
+                <p>Permitir el control remoto</p>
+                <div class="id-display">
+                    <span class="label">Su ID:</span>
+                    <span id="my-peer-id" class="id-value">Generando...</span>
+                </div>
+                <!-- Pequeño status -->
+                <div id="connection-status" class="status-indicator">Desconectado del servidor</div>
+            </div>
+
+            <!-- Bloque para conectar a otro -->
+            <div class="card highlight">
+                <h2>Controlar un equipo remoto</h2>
+                <p>Introduzca el ID del asociado para conectarse</p>
+                <div class="connect-form">
+                    <input type="text" id="target-id-input" placeholder="ID del Asociado" autocomplete="off">
+                    <button id="connect-btn">Conectar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vista de escritorio remoto (pantalla completa o maximizada) -->
+    <div id="remote-view" class="view">
+        <div class="remote-toolbar">
+            <span id="remote-host-id">Conectado a: ...</span>
+            <button id="disconnect-btn">Cerrar Sesión</button>
+        </div>
+        <div class="video-container">
+            <!-- tabindex="0" es necesario para que el div reciba eventos de teclado -->
+            <video id="remote-video" autoplay playsinline muted tabindex="0"></video>
+        </div>
+    </div>
+
+    <!-- Cargar Socket.io cliente (se instalará vía npm o script tag si es local) -->
+    <!-- Como instalamos socket.io-client via npm, lo empaquetaremos/requeriremos en renderer.js o usando un tag desde node_modules -->
+    <script src="node_modules/socket.io-client/dist/socket.io.js"></script>
+    <script src="renderer.js"></script>
+</body>
+
+</html>
